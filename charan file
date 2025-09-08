@@ -1,0 +1,461 @@
+# Leo9 Studio Clone - Complete Project Files
+
+## 📁 Project Structure
+```
+leo9-studio-clone/
+├── src/
+│   ├── components/
+│   │   └── Hero.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── public/
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── vite.config.js
+└── README.md
+```
+
+## 📄 **tailwind.config.js**
+```js
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      animation: {
+        'bounce-slow': 'bounce 3s infinite',
+        'pulse-slow': 'pulse 4s infinite',
+      },
+      backgroundImage: {
+        'grid-pattern': 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+      },
+      backgroundSize: {
+        'grid': '20px 20px',
+      }
+    },
+  },
+  plugins: [],
+}
+```
+
+## 📄 **src/index.css**
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-grid-pattern {
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), 
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8b5cf6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
+```
+
+## 📄 **src/components/Hero.jsx**
+```jsx
+import React, { useState, useEffect } from 'react';
+
+const Hero = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+  const [currentTextIndex, setCurrentTextIndex] = useState(0);
+
+  const heroTexts = [
+    "Design",
+    "Technology", 
+    "Marketing",
+    "Innovation"
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTextIndex((prev) => (prev + 1) % heroTexts.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
+      {/* Background Animation Elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-40 -left-40 w-60 h-60 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="absolute bottom-40 right-40 w-40 h-40 bg-pink-500/20 rounded-full blur-2xl animate-pulse delay-2000"></div>
+      </div>
+
+      {/* Animated Grid Background */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+
+      {/* Navbar */}
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrollY > 50 ? 'bg-slate-900/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+      }`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-4">
+            {/* Logo */}
+            <div className="flex items-center">
+              <div className="text-2xl font-bold text-white">
+                <span className="text-purple-400">Leo9</span>
+                <span className="text-white">Studio</span>
+              </div>
+            </div>
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center space-x-8">
+              <a href="#home" className="text-white hover:text-purple-400 transition-colors duration-300 relative group">
+                Home
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+              <a href="#services" className="text-white hover:text-purple-400 transition-colors duration-300 relative group">
+                Services
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+              <a href="#portfolio" className="text-white hover:text-purple-400 transition-colors duration-300 relative group">
+                Portfolio
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+              <a href="#about" className="text-white hover:text-purple-400 transition-colors duration-300 relative group">
+                About
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+              <a href="#blog" className="text-white hover:text-purple-400 transition-colors duration-300 relative group">
+                Blog
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+              <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-full hover:from-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                Contact Us
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <button
+                onClick={toggleMenu}
+                className="text-white hover:text-purple-400 transition-colors duration-300"
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  {isMenuOpen ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  ) : (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Menu */}
+          <div className={`md:hidden transition-all duration-300 ease-in-out ${
+            isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          } overflow-hidden bg-slate-900/95 backdrop-blur-md rounded-lg mt-2`}>
+            <div className="px-4 py-6 space-y-4">
+              <a href="#home" className="block text-white hover:text-purple-400 transition-colors duration-300">Home</a>
+              <a href="#services" className="block text-white hover:text-purple-400 transition-colors duration-300">Services</a>
+              <a href="#portfolio" className="block text-white hover:text-purple-400 transition-colors duration-300">Portfolio</a>
+              <a href="#about" className="block text-white hover:text-purple-400 transition-colors duration-300">About</a>
+              <a href="#blog" className="block text-white hover:text-purple-400 transition-colors duration-300">Blog</a>
+              <button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-full hover:from-purple-700 hover:to-pink-700 transition-all duration-300">
+                Contact Us
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="relative z-10 flex items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="text-center lg:text-left">
+              {/* Badge */}
+              <div className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-sm text-purple-300 mb-6 animate-pulse">
+                <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-ping"></span>
+                Available for new projects
+              </div>
+
+              {/* Main Heading */}
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                We are a global
+                <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+                  creative agency
+                </span>
+              </h1>
+
+              {/* Animated Subheading */}
+              <div className="text-2xl sm:text-3xl text-gray-300 mb-6 h-12 flex items-center justify-center lg:justify-start">
+                <span className="mr-3">that combines</span>
+                <span 
+                  key={currentTextIndex}
+                  className="text-purple-400 font-semibold animate-bounce"
+                >
+                  {heroTexts[currentTextIndex]}
+                </span>
+              </div>
+
+              {/* Description */}
+              <p className="text-xl text-gray-300 mb-8 max-w-2xl">
+                As global leaders in UX UI, technology, and marketing solutions, we partner with clients to simplify, strengthen, and transform their businesses.
+              </p>
+
+              {/* Stats */}
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-8 mb-8">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-white">260+</div>
+                  <div className="text-gray-400">Projects Delivered</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-white">50+</div>
+                  <div className="text-gray-400">Happy Clients</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-white">5+</div>
+                  <div className="text-gray-400">Years Experience</div>
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-4 rounded-full font-semibold hover:from-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl w-full sm:w-auto">
+                  Get Started
+                  <svg className="w-5 h-5 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+                <button className="border border-white/30 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all duration-300 backdrop-blur-sm w-full sm:w-auto">
+                  View Portfolio
+                </button>
+              </div>
+            </div>
+
+            {/* Right Content - Illustration */}
+            <div className="relative">
+              <div className="relative z-10">
+                <div className="w-96 h-96 mx-auto relative">
+                  {/* Main Circle */}
+                  <div className="w-full h-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-full backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                    <div className="w-80 h-80 bg-gradient-to-br from-purple-600/30 to-pink-600/30 rounded-full flex items-center justify-center">
+                      <div className="w-64 h-64 bg-gradient-to-br from-purple-700/40 to-pink-700/40 rounded-full flex items-center justify-center">
+                        <div className="text-6xl">🎨</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Floating Elements */}
+                  <div className="absolute -top-4 -right-4 w-16 h-16 bg-purple-500/30 rounded-full flex items-center justify-center backdrop-blur-sm animate-bounce delay-300">
+                    <span className="text-2xl">✨</span>
+                  </div>
+                  <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-pink-500/30 rounded-full flex items-center justify-center backdrop-blur-sm animate-bounce delay-700">
+                    <span className="text-2xl">🚀</span>
+                  </div>
+                  <div className="absolute top-1/2 -left-8 w-12 h-12 bg-blue-500/30 rounded-full flex items-center justify-center backdrop-blur-sm animate-bounce delay-500">
+                    <span className="text-lg">💡</span>
+                  </div>
+                  <div className="absolute top-1/2 -right-8 w-12 h-12 bg-green-500/30 rounded-full flex items-center justify-center backdrop-blur-sm animate-bounce delay-1000">
+                    <span className="text-lg">⚡</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-white/50 rounded-full mt-2 animate-ping"></div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Hero;
+```
+
+## 📄 **src/App.jsx**
+```jsx
+import React from 'react'
+import Hero from './components/Hero'
+import './index.css'
+
+function App() {
+  return (
+    <div className="App">
+      <Hero />
+    </div>
+  )
+}
+
+export default App
+```
+
+## 📄 **src/main.jsx**
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+```
+
+## 📄 **package.json** (dependencies section)
+```json
+{
+  "name": "leo9-studio-clone",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && vercel --prod"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^4.0.3",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.27",
+    "tailwindcss": "^3.3.3",
+    "vite": "^4.4.5"
+  }
+}
+```
+
+## 📄 **README.md**
+```md
+# Leo9 Studio Clone
+
+A modern, responsive recreation of Leo9 Studio's hero section and navigation, built with React and Tailwind CSS.
+
+## 🚀 Features
+
+- Responsive hero section with animated elements
+- Fixed navigation with scroll effects
+- Modern glass-morphism design
+- Smooth animations and interactions
+- Mobile-friendly hamburger menu
+
+## 🛠️ Technologies Used
+
+- React (Vite)
+- Tailwind CSS
+- Modern CSS animations
+- Responsive design principles
+
+## 📦 Installation
+
+```bash
+npm install
+npm run dev
+```
+
+## 🌐 Live Demo
+
+[Add your deployed URL here]
+
+## 📸 Screenshots
+
+[Add screenshots of your implementation]
+
+## 👨‍💻 Author
+
+**Charan Reddy**
+- GitHub: [@charanreddy876](https://github.com/charanreddy876)
+```
+
+## 🚀 **Deployment Commands:**
+
+After setting up the files:
+
+```bash
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Deploy to Vercel
+npm install -g vercel
+vercel --prod
+
+# Or deploy to Netlify
+npm run build
+# Drag and drop the 'dist' folder to netlify.com/drop
+```
+
+## 📋 **Final Steps:**
+
+1. Copy all the files above into your project
+2. Run the commands to set up and deploy
+3. Update your README with the live URLs
+4. Push everything to GitHub
+5. Submit both GitHub repo link and live demo URL
+
+The code is production-ready with proper responsive design, animations, and modern React patterns! 🎉
